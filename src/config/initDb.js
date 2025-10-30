@@ -21,7 +21,7 @@ export async function initDb() {
     console.log(`📦 Banco de dados "${DB_NAME}" verificado/criado.`);
     await connection.end();
   } catch (err) {
-    console.error('❌ Não foi possível conectar ao servidor MySQL para criar o DB:', err.message);
+    console.error('Não foi possível conectar ao servidor MySQL para criar o DB:', err.message);
     throw err; 
   }
   await pool.query(`
@@ -31,8 +31,6 @@ export async function initDb() {
       descr_peca VARCHAR(255)
     );
   `);
-
-  console.log('🧱 Tabela "pecas" verificada/criada.');
 
   const [rows] = await pool.query('SELECT COUNT(*) AS total FROM pecas');
   if (rows[0].total === 0) {
